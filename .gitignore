@@ -45,3 +45,7 @@ kaggle.json
 !02_model_server/models/config.json
 .cache/
 .pytest_cache/
+
+# Ugo's MatFuse experiments: separate Git repositories, kept locally only
+matfuse_1/
+matfuse_1_old/

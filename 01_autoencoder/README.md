@@ -33,7 +33,12 @@ hf download mcimpoi/minc-2500_split_1 --repo-type dataset --local-dir data/minc-
 
 Then run the notebooks in `notebook/` from top to bottom, in this order. Each is saved with its outputs.
 
-**Names:** `_final` = behind the shipped model v3 and the reported results; `_test` = tried, not used any more (kept for the record); `_old` = Ugo's MatFuse experiment (`matfuse_material_old.ipynb`, and `matfuse_1_old/` at the repository root). `autoencoder.ipynb` keeps the name the brief asks for.
+> **Which notebook produces the deployed model?** [`notebook/export_material_finder_v3_final.ipynb`](notebook/export_material_finder_v3_final.ipynb)
+> trains the live v3 model, exports it to ONNX, builds the gallery and swatch codes, and writes the files that are on
+> Hugging Face and loaded by the model server. Its setup (rebuild + 0.3 × supervised contrastive loss) was chosen in
+> [`notebook/supervised_ae_final.ipynb`](notebook/supervised_ae_final.ipynb), which also draws the v3 training curves.
+
+**Names:** `_final` = behind the shipped model v3 and the reported results; `_test` = tried, not used any more (kept for the record). `autoencoder.ipynb` keeps the name the brief asks for. Ugo's earlier MatFuse experiment is not part of the delivered model and is no longer in the repository.
 
 | Notebook | What it does |
 |---|---|
@@ -90,7 +95,11 @@ All v2/v3 numbers are measured with the ONNX file on the 3,250 test photos, sear
 
 *Figure 26: k-means on the v3 codes finds one cluster per material (purity 0.81 on unseen test patches, 0.54 for v2).*
 
-More: training curves (`figures/02`), similarity rows (`figures/04`, `18`), the unusual histogram (`figures/07`),
+![Training curves of the v3 setup](figures/29_v3_training_curves.png)
+
+*Figure 29: training curves (seed 42, from `supervised_ae_final.ipynb`). With the label loss added (orange = v3), the rebuild error still goes down, ending a little above rebuild-only v2 (grey).*
+
+More: Monday training curves (`figures/02`), similarity rows (`figures/04`, `18`), the unusual histogram (`figures/07`),
 the four architectures (`notebook/20`).
 
 ## Limitations
